@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dilimin Ucunda — Turkce Kelime Tahmin Oyunu</title>
+  <meta name="description" content="Yasak kelimelere dokunmadan anlat, arkadaşların tahmin etsin! 7000+ kelime kartı, 3 oyun modu, 8 kategori.">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta property="og:title" content="Dilimin Ucunda">
+  <meta property="og:description" content="Türkçe kelime tahmin oyunu. Anlat, çiz, tahmin et!">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red: #E53935;
+      --red-dark: #C62828;
+      --gold: #FFCA28;
+      --green: #43A047;
+      --bg-dark: #1a1a2e;
+      --bg-card: #16213e;
+      --text: #f0f0f0;
+      --text-muted: #9ca3af;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(229,57,53,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(255,202,40,0.08) 0%, transparent 60%),
+        var(--bg-dark);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-content { max-width: 720px; position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      background: rgba(229,57,53,0.15);
+      border: 1px solid rgba(229,57,53,0.3);
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--red);
+      letter-spacing: 0.5px;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff 0%, #ddd 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 36px;
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 30px rgba(229,57,53,0.35);
+    }
+
+    .hero-cta:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(229,57,53,0.45);
+    }
+
+    .hero-cta svg { width: 22px; height: 22px; fill: currentColor; }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 56px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .hero-stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 100px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 64px;
+      max-width: 550px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 36px 30px;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(229,57,53,0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* ── MODES ── */
+    .modes {
+      padding: 100px 24px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,202,40,0.06) 0%, transparent 50%),
+        var(--bg-dark);
+    }
+
+    .modes-inner { max-width: 900px; margin: 0 auto; }
+
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .mode-item {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 32px;
+      transition: all 0.3s ease;
+    }
+
+    .mode-item:hover {
+      border-color: rgba(255,202,40,0.2);
+      transform: translateX(6px);
+    }
+
+    .mode-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+
+    .mode-item h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .mode-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ── CATEGORIES ── */
+    .categories {
+      padding: 100px 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .cat-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+    }
+
+    .cat-chip:hover {
+      border-color: rgba(255,255,255,0.15);
+      transform: scale(1.03);
+    }
+
+    .cat-chip span { font-size: 1.3rem; }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 100px 24px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 80%, rgba(229,57,53,0.1) 0%, transparent 50%),
+        var(--bg-dark);
+    }
+
+    .cta-section h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 36px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-copy {
+      color: rgba(255,255,255,0.25);
+      font-size: 0.8rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .hero-stats { gap: 28px; }
+      .mode-item { flex-direction: column; text-align: center; gap: 16px; padding: 24px; }
+      .features-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Partilerin Yeni Favorisi</div>
+      <h1>Dilimin Ucunda</h1>
+      <p>Yasak kelimelere dokunmadan anlat, arkadaşların tahmin etsin. 3 oyun modu, 8 kategori, sınırsız eğlence.</p>
+      <a href="#" class="hero-cta" id="app-store-link">
+        <svg viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 16.56 2.93 11.3 4.7 7.72C5.57 5.94 7.36 4.86 9.28 4.84C10.56 4.81 11.78 5.72 12.56 5.72C13.34 5.72 14.85 4.62 16.41 4.8C17.07 4.83 18.89 5.06 20.07 6.72C19.95 6.8 17.62 8.15 17.65 11C17.68 14.38 20.55 15.47 20.58 15.49C20.56 15.54 20.13 17 18.71 19.5M13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
+        App Store'dan İndir
+      </a>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">7000+</div>
+          <div class="hero-stat-label">Kelime Kartı</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">8</div>
+          <div class="hero-stat-label">Kategori</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">3</div>
+          <div class="hero-stat-label">Oyun Modu</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">12</div>
+          <div class="hero-stat-label">Başarım</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <h2 class="section-title fade-up">Neden Dilimin Ucunda?</h2>
+    <p class="section-sub fade-up">Her detayı oyuncular için tasarladık.</p>
+    <div class="features-grid">
+      <div class="feature-card fade-up">
+        <div class="feature-icon" style="background:rgba(229,57,53,0.12);">🃏</div>
+        <h3>7000+ Kelime</h3>
+        <p>Genel kültürden spora, bilimden tarihe 8 farklı kategoride binlerce kart. Her oyun farklı, tekrar yok.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon" style="background:rgba(255,202,40,0.12);">👶</div>
+        <h3>Çocuk Modu</h3>
+        <p>Yaşa uygun kelimeler, reklamsız ortam ve teşvik edici mesajlar. Aile oyun gecelerine hazır.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon" style="background:rgba(67,160,71,0.12);">🎯</div>
+        <h3>3 Zorluk Seviyesi</h3>
+        <p>Kolay, orta veya zor — yasak kelime sayısı ve kart zorluğu otomatik ayarlanır.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon" style="background:rgba(92,107,192,0.12);">📊</div>
+        <h3>İstatistik ve Başarım</h3>
+        <p>12 başarım, en yüksek skor, doğruluk oranı, seri takibi. Kim en iyisi, veriler söylüyor.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon" style="background:rgba(171,71,188,0.12);">⚡</div>
+        <h3>Swipe Kontroller</h3>
+        <p>Sağa kaydır doğru, sola pas, yukarı yasak. Hızlı ve sezgisel oynanış.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon" style="background:rgba(255,112,67,0.12);">📶</div>
+        <h3>Tamamen Çevrimdışı</h3>
+        <p>İnternet gerekmez. Dağ başında, uçakta, nerede olursan ol oyna.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODES -->
+  <section class="modes" id="modes">
+    <div class="modes-inner">
+      <h2 class="section-title fade-up">3 Farklı Oyun Modu</h2>
+      <p class="section-sub fade-up">Her mod farklı bir beceriyi test eder.</p>
+      <div class="mode-list">
+        <div class="mode-item fade-up">
+          <div class="mode-icon" style="background: linear-gradient(135deg, rgba(229,57,53,0.2), rgba(229,57,53,0.05));">🗣️</div>
+          <div>
+            <h3>Anlat</h3>
+            <p>Klasik tabu modu. Kelimeyi yasak kelimeleri kullanmadan anlat, takımın tahmin etsin. Dil becerisinin sınavı.</p>
+          </div>
+        </div>
+        <div class="mode-item fade-up">
+          <div class="mode-icon" style="background: linear-gradient(135deg, rgba(67,160,71,0.2), rgba(67,160,71,0.05));">🎨</div>
+          <div>
+            <h3>Ciz</h3>
+            <p>Kelimeyi cizerek tahmin ettir. 12 renk, 4 fırça boyutu, silgi. Resim yeteneğin konuşsun.</p>
+          </div>
+        </div>
+        <div class="mode-item fade-up">
+          <div class="mode-icon" style="background: linear-gradient(135deg, rgba(255,202,40,0.2), rgba(255,202,40,0.05));">🎲</div>
+          <div>
+            <h3>Karışık</h3>
+            <p>Her kart sürpriz — bazen anlat, bazen çiz. Adaptasyon yeteneğin test edilsin.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <h2 class="section-title fade-up">8 Kategori</h2>
+    <p class="section-sub fade-up">Herkes için bir şey var.</p>
+    <div class="cat-grid">
+      <div class="cat-chip fade-up"><span>🌍</span> Genel Kultur</div>
+      <div class="cat-chip fade-up"><span>⚽</span> Spor</div>
+      <div class="cat-chip fade-up"><span>🔬</span> Bilim & Teknoloji</div>
+      <div class="cat-chip fade-up"><span>🎵</span> Sanat & Muzik</div>
+      <div class="cat-chip fade-up"><span>🍕</span> Yemek & Icecek</div>
+      <div class="cat-chip fade-up"><span>🎬</span> Film & Dizi</div>
+      <div class="cat-chip fade-up"><span>🏛️</span> Tarih</div>
+      <div class="cat-chip fade-up"><span>🎯</span> Karışık</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2 class="fade-up">Hazır mısın?</h2>
+    <p class="fade-up">Kelimeler dilinin ucunda kalmasın.</p>
+    <a href="#" class="hero-cta fade-up" id="app-store-link-bottom">
+      <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:currentColor"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 16.56 2.93 11.3 4.7 7.72C5.57 5.94 7.36 4.86 9.28 4.84C10.56 4.81 11.78 5.72 12.56 5.72C13.34 5.72 14.85 4.62 16.41 4.8C17.07 4.83 18.89 5.06 20.07 6.72C19.95 6.8 17.62 8.15 17.65 11C17.68 14.38 20.55 15.47 20.58 15.49C20.56 15.54 20.13 17 18.71 19.5M13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
+      App Store'dan Indir
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="privacy.html">Gizlilik Politikası</a>
+      <a href="terms.html">Kullanım Kosulları</a>
+      <a href="mailto:yunusbayazit@icloud.com">Destek</a>
+    </div>
+    <div class="footer-copy">&copy; 2026 Yunus Emre Bayazıt. Tum hakları saklıdır.</div>
+  </footer>
+
+  <!-- Scroll animation -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
